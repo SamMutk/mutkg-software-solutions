@@ -1,0 +1,31 @@
+services:
+  # 1. FastAPI Backend API
+  - type: web
+    name: mutkg-api
+    runtime: python
+    rootDir: mutkg-backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false # Render will prompt you for your Neon PostgreSQL URI during Blueprint creation
+      - key: ALLOWED_ORIGINS
+        value: https://mutkg-website.onrender.com,https://mutkgsoftware.co.ke,https://www.mutkgsoftware.co.ke
+
+  # 2. Next.js Frontend Website
+  - type: web
+    name: mutkg-website
+    runtime: node
+    rootDir: mutkg-website
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_API_URL
+        value: https://mutkg-api.onrender.com
