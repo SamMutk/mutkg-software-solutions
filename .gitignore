@@ -1,0 +1,18 @@
+# Python / FastAPI
+mutkg-backend/.venv/
+mutkg-backend/__pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+
+# Node / Next.js
+mutkg-website/node_modules/
+mutkg-website/.next/
+mutkg-website/out/
+
+# Environment & local secrets
+.env
+.env.local
+.env*.local
+*.pem
+*.key
